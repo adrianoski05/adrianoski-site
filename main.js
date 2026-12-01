@@ -29,6 +29,7 @@
     TL_START: 4.0,   // the timeline starts sliding in while the last of the portrait dissolves
     TIMELINE: 4.2,   // horizontal timeline
     CONTACT: 1.4,    // contact curtain
+    HOLD: 0.3,       // pause at the start of CONTACT so the finished timeline settles before the curtain rises
     END: 9.6
   };
 
@@ -431,7 +432,7 @@
       const ro = this.outer.getBoundingClientRect(), vh = Math.max(1, this.wrap.getBoundingClientRect().height), s = -ro.top;
       const prog = clamp01(s / (vh * CONFIG.HERO));
       const tlp = clamp01((s - vh * CONFIG.TL_START) / (vh * CONFIG.TIMELINE));
-      const ctp = clamp01((s - vh * (CONFIG.TL_START + CONFIG.TIMELINE)) / (vh * CONFIG.CONTACT));
+      const ctp = clamp01((s - vh * (CONFIG.TL_START + CONFIG.TIMELINE + CONFIG.HOLD)) / (vh * (CONFIG.CONTACT - CONFIG.HOLD)));
       this.gp = clamp01(s / (vh * CONFIG.END));
       const ease = (cur, target) => { const v = cur + (target - cur) * Math.min(1, 0.14 * dt); return Math.abs(target - v) < 0.0005 ? target : v; };
       this.pc = ease(this.pc, prog); this.tlP = ease(this.tlP, tlp); this.ctP = ease(this.ctP, ctp);
@@ -533,7 +534,8 @@
       const tl = +this.tlP.toFixed(4);
       if ((this.prev.tl !== tl || this.prev.tlW !== this.w) && this.narrow) {
         this.prev.tl = tl; this.prev.tlW = this.w;
-        const H = this.h, tlY = H - 96 - tl * Math.max(0, this.trackH - 56), centre = H * 0.5;
+        // The reading point starts mid-screen and sinks towards the bottom near the end, so the line fills to the last item.
+        const H = this.h, tlY = H - 96 - tl * Math.max(0, this.trackH - 56), centre = H * (0.5 + 0.45 * tl * tl * tl);
         this.tl.el.style.opacity = tl > 0.0005 ? '1' : '0';
         this.tl.track.style.transform = 'translateY(' + tlY.toFixed(1) + 'px)';
         this.tl.fill.style.height = Math.max(0, Math.min(this.lineH, centre - tlY - this.lineTop)) + 'px';
