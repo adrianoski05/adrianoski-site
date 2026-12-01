@@ -147,10 +147,10 @@ body { font-family: var(--sans); color: var(--ink); }
   display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-end; justify-content: space-between;
   opacity: 0;
 }
-.ct-main { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.ct-main { flex: 1 1 520px; min-width: min-content; display: flex; flex-direction: column; gap: 20px; }
 .ct-main h2 {
-  margin: 0; font-size: clamp(52px, 8vw, 136px); line-height: 0.86; font-weight: 900;
-  letter-spacing: -0.03em; text-transform: uppercase;
+  margin: 0; font-size: clamp(52px, 6.4vw, 112px); line-height: 0.86; font-weight: 900;
+  letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap;
 }
 .ct-main p { margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(243, 242, 238, 0.78); }
 .ct-cta {
@@ -354,8 +354,8 @@ body { font-family: var(--sans); color: var(--ink); }
 
   .ct-body { align-items: flex-start; padding: 104px 20px 72px; overflow-y: auto; }
   .ct-inner { gap: 28px; }
-  .ct-main { flex-basis: auto; gap: 16px; }
-  .ct-main h2 { font-size: clamp(44px, 14vw, 64px); }
+  .ct-main { flex-basis: auto; min-width: 0; gap: 16px; }
+  .ct-main h2 { font-size: clamp(44px, 14vw, 64px); white-space: normal; }
   .ct-main p { font-size: 16px; }
   .ct-cta { align-self: stretch; justify-content: center; }
   .ct-links { flex-basis: auto; gap: 8px; }
