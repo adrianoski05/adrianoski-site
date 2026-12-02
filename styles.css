@@ -18,8 +18,9 @@ body { font-family: var(--sans); color: var(--ink); }
   position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; min-height: 560px;
   overflow: hidden; background: var(--bg); touch-action: pan-y;
 }
+/* The reticle cursor only takes over in the contact section (main.js sets .is-contact). */
 @media (pointer: fine) {
-  .stage, .stage a, .stage button, .stage input { cursor: none; }
+  .stage.is-contact, .stage.is-contact a, .stage.is-contact button, .stage.is-contact input { cursor: none; }
 }
 .cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
@@ -59,11 +60,13 @@ body { font-family: var(--sans); color: var(--ink); }
 }
 .duo-l { right: 64%; text-align: right; }
 .duo-r { left: 63%; }
+.duo-br { display: none; }
 @media (max-width: 700px) {
-  /* Phones: titles stack above the portrait instead of flanking it. */
-  .duo-t { left: 20px; right: 20px; transform: none; text-align: left; font-size: clamp(32px, 11vw, 48px); white-space: nowrap; }
-  .duo-l { top: 140px; }
-  .duo-r { top: calc(140px + 0.95em); }
+  .duo-br { display: inline; }
+  /* Phones: one word on each side above the portrait, each split over two lines (like "Trayec/toria"). */
+  .duo-t { top: 132px; transform: none; font-size: clamp(30px, 10vw, 44px); }
+  .duo-l { left: 20px; right: auto; text-align: left; }
+  .duo-r { left: auto; right: 20px; text-align: right; }
 }
 
 .scroll-ind {

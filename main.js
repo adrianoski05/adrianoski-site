@@ -572,6 +572,8 @@
         const ce = smooth(c), cin = clamp01((c - 0.55) / 0.45);
         this.ctEl.style.transform = 'translateY(' + ((1 - ce) * 112).toFixed(2) + '%)';
         this.ctEl.style.pointerEvents = c > 0.98 ? 'auto' : 'none';
+        this.ctOn = c > 0.98;
+        this.wrap.classList.toggle('is-contact', this.ctOn);
         this.ctInner.style.opacity = cin.toFixed(3);
         this.ctInner.style.transform = 'translateY(' + ((1 - cin) * 40).toFixed(1) + 'px)';
       }
@@ -594,12 +596,12 @@
 
       this.updateBoot(now);
 
-      // Reticle cursor, eased toward the pointer.
+      // Reticle cursor (contact section only), eased toward the pointer.
       const cx = this.curX == null ? -100 : this.curX, cy = this.curY == null ? -100 : this.curY;
       this.rcx = this.rcx == null ? cx : this.rcx + (cx - this.rcx) * 0.4;
       this.rcy = this.rcy == null ? cy : this.rcy + (cy - this.rcy) * 0.4;
       this.cur.style.transform = 'translate(' + this.rcx.toFixed(1) + 'px,' + this.rcy.toFixed(1) + 'px)';
-      this.cur.style.opacity = this.curOn ? '1' : '0';
+      this.cur.style.opacity = this.curOn && this.ctOn ? '1' : '0';
       this.ring.style.transform = 'scale(' + (this.curHover ? 1.7 : 1) + ')';
 
     }
