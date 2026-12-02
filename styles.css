@@ -135,7 +135,7 @@ body { font-family: var(--sans); color: var(--ink); }
 /* .tl-img--full: the box takes the photo's own proportions (4:3), so nothing is cropped. */
 /* On desktop its height is capped by the screen height so the card never runs off the top. */
 .tl-img--full { align-self: flex-start; width: auto; height: min(255px, max(180px, 50vh - 215px)); aspect-ratio: 4 / 3; }
-.is-narrow .tl-img.tl-img--full { align-self: stretch; width: auto; height: auto; }
+.is-narrow .tl-img.tl-img--full { align-self: stretch; width: auto; }
 .tl-card h3 { margin: 0; font-size: 24px; line-height: 1.05; font-weight: 900; letter-spacing: -0.01em; text-transform: uppercase; }
 .tl-card p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(243, 242, 238, 0.75); }
 
@@ -341,7 +341,9 @@ body { font-family: var(--sans); color: var(--ink); }
 .is-narrow .tl-dot { left: -36px; top: 12px; }
 .is-narrow .tl-year { position: static; width: auto; text-align: left; font-size: 40px; }
 .is-narrow .tl-card { position: static; width: auto; }
-.is-narrow .tl-img { height: 150px; }
+.is-narrow .tl-img { height: auto; aspect-ratio: 4 / 3; }
+/* Images with text (logos, slides) are shown whole on phones; the box's background fills the gap. */
+.is-narrow .tl-img--contain img { object-fit: contain; }
 .is-narrow .tl-card h3 { font-size: 20px; }
 .is-narrow .tl-card p { font-size: 14px; }
 
