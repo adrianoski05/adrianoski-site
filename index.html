@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
             <span class="tl-dot"></span>
             <span class="tl-year">2017</span>
             <article class="tl-card">
-              <div class="tl-img"><span>Imagen 01</span><span>1312 × 760</span></div>
+              <div class="tl-img tl-img--full"><img src="assets/tl-01.webp" alt="Con casco y chaleco de seguridad, en camioneta junto a un compañero rumbo a obra"></div>
               <h3>Ingeniería industrial</h3>
               <p>Aprendí a pensar en sistemas: procesos, datos y mejora continua. La base de todo lo que vino después.</p>
             </article>
@@ -42,7 +42,7 @@
             <span class="tl-dot"></span>
             <span class="tl-year">2018</span>
             <article class="tl-card">
-              <div class="tl-img"><span>Imagen 02</span><span>1312 × 760</span></div>
+              <div class="tl-img"><img src="assets/tl-02.webp" alt="Persona de espaldas frente a un tablero de analítica con KPIs, gráficos y un mapa de ventas" style="object-position: 50% 40%"></div>
               <h3>Business Intelligence</h3>
               <p>Convertí datos en decisiones: tableros, KPIs y modelos que muestran qué pasa en el negocio y dónde actuar.</p>
             </article>
@@ -51,7 +51,7 @@
             <span class="tl-dot"></span>
             <span class="tl-year">2019</span>
             <article class="tl-card">
-              <div class="tl-img"><span>Imagen 03</span><span>1312 × 760</span></div>
+              <div class="tl-img"><img src="assets/tl-03.webp" alt="Grupo en un aula durante una capacitación de impresión 3D, con impresoras sobre la mesa" style="object-position: 50% 62%"></div>
               <h3>Impresión 3D</h3>
               <p>Me sumergí en el hardware: diseño, prototipado y fabricación de productos. Ahí entendí cómo el software le da vida a las cosas físicas.</p>
             </article>
@@ -60,7 +60,7 @@
             <span class="tl-dot"></span>
             <span class="tl-year">2020</span>
             <article class="tl-card">
-              <div class="tl-img"><span>Imagen 04</span><span>1312 × 760</span></div>
+              <div class="tl-img tl-img--contain" style="background: #000"><img src="assets/tl-04.webp" alt="Ilustración de Quality Assurance: un engranaje con una tilde rodeado de íconos de documentos, personas y herramientas" style="object-position: 50% 45%"></div>
               <h3>Software QA</h3>
               <p>Aprendí a romper el software para hacerlo mejor: testing, automatización y una obsesión por la calidad en cada entrega.</p>
             </article>
@@ -69,7 +69,7 @@
             <span class="tl-dot"></span>
             <span class="tl-year">2022</span>
             <article class="tl-card">
-              <div class="tl-img"><span>Imagen 05</span><span>1312 × 760</span></div>
+              <div class="tl-img"><img src="assets/tl-05.webp" alt="Programando frente a un escritorio con tres pantallas llenas de código" style="object-position: 50% 45%"></div>
               <h3>Desarrollo de software</h3>
               <p>De probar a construir: productos de punta a punta, con la cabeza de ingeniero y el ojo puesto en el detalle.</p>
             </article>
@@ -78,7 +78,7 @@
             <span class="tl-dot"></span>
             <span class="tl-year">2026</span>
             <article class="tl-card">
-              <div class="tl-img"><span>Imagen 06</span><span>1312 × 760</span></div>
+              <div class="tl-img tl-img--contain" style="background: #F3F2EE"><img src="assets/tl-06.webp" alt="Sitio de IntegrarIT: «Resolvemos fricción con código» junto a una ilustración isométrica de un depósito automatizado"></div>
               <h3>IntegrarIT</h3>
               <p>Fundé IntegrarIT, mi desarrolladora de software: soluciones a medida que integran tecnología, datos y procesos para que las empresas crezcan.</p>
             </article>
@@ -122,8 +122,8 @@
         <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M3 7h18"></path><path d="M3 12h18"></path><path d="M3 17h12"></path></svg></button>
       </header>
       <div class="duo">
-        <h2 class="duo-t duo-l">Creatividad</h2>
-        <h2 class="duo-t duo-r">Ingeniería</h2>
+        <h2 class="duo-t duo-l" aria-label="Creatividad">Creati<br class="duo-br">vidad</h2>
+        <h2 class="duo-t duo-r" aria-label="Ingeniería">Inge<br class="duo-br">niería</h2>
       </div>
     </div>
 
@@ -201,6 +201,6 @@
   </div>
 </div>
 
-<script src="main.js"></script>
+<script src="main.js?v=10"></script>
 </body>
 </html>

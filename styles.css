@@ -18,8 +18,9 @@ body { font-family: var(--sans); color: var(--ink); }
   position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; min-height: 560px;
   overflow: hidden; background: var(--bg); touch-action: pan-y;
 }
+/* The reticle cursor only takes over in the contact section (main.js sets .is-contact). */
 @media (pointer: fine) {
-  .stage, .stage a, .stage button, .stage input { cursor: none; }
+  .stage.is-contact, .stage.is-contact a, .stage.is-contact button, .stage.is-contact input { cursor: none; }
 }
 .cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
@@ -59,11 +60,13 @@ body { font-family: var(--sans); color: var(--ink); }
 }
 .duo-l { right: 64%; text-align: right; }
 .duo-r { left: 63%; }
+.duo-br { display: none; }
 @media (max-width: 700px) {
-  /* Phones: titles stack above the portrait instead of flanking it. */
-  .duo-t { left: 20px; right: 20px; transform: none; text-align: left; font-size: clamp(32px, 11vw, 48px); white-space: nowrap; }
-  .duo-l { top: 140px; }
-  .duo-r { top: calc(140px + 0.95em); }
+  .duo-br { display: inline; }
+  /* Phones: one word on each side above the portrait, each split over two lines (like "Trayec/toria"). */
+  .duo-t { top: 132px; transform: none; font-size: clamp(30px, 10vw, 44px); }
+  .duo-l { left: 20px; right: auto; text-align: left; }
+  .duo-r { left: auto; right: 20px; text-align: right; }
 }
 
 .scroll-ind {
@@ -129,6 +132,10 @@ body { font-family: var(--sans); color: var(--ink); }
 }
 /* Put a real photo inside .tl-img as <img src="..." alt="..."> and it fills the box. */
 .tl-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* .tl-img--full: the box takes the photo's own proportions (4:3), so nothing is cropped. */
+/* On desktop its height is capped by the screen height so the card never runs off the top. */
+.tl-img--full { align-self: flex-start; width: auto; height: min(255px, max(180px, 50vh - 215px)); aspect-ratio: 4 / 3; }
+.is-narrow .tl-img.tl-img--full { align-self: stretch; width: auto; }
 .tl-card h3 { margin: 0; font-size: 24px; line-height: 1.05; font-weight: 900; letter-spacing: -0.01em; text-transform: uppercase; }
 .tl-card p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(243, 242, 238, 0.75); }
 
@@ -147,10 +154,10 @@ body { font-family: var(--sans); color: var(--ink); }
   display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-end; justify-content: space-between;
   opacity: 0;
 }
-.ct-main { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.ct-main { flex: 1 1 520px; min-width: min-content; display: flex; flex-direction: column; gap: 20px; }
 .ct-main h2 {
-  margin: 0; font-size: clamp(52px, 8vw, 136px); line-height: 0.86; font-weight: 900;
-  letter-spacing: -0.03em; text-transform: uppercase;
+  margin: 0; font-size: clamp(52px, 6.4vw, 112px); line-height: 0.86; font-weight: 900;
+  letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap;
 }
 .ct-main p { margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: rgba(243, 242, 238, 0.78); }
 .ct-cta {
@@ -334,7 +341,9 @@ body { font-family: var(--sans); color: var(--ink); }
 .is-narrow .tl-dot { left: -36px; top: 12px; }
 .is-narrow .tl-year { position: static; width: auto; text-align: left; font-size: 40px; }
 .is-narrow .tl-card { position: static; width: auto; }
-.is-narrow .tl-img { height: 150px; }
+.is-narrow .tl-img { height: auto; aspect-ratio: 4 / 3; }
+/* Images with text (logos, slides) are shown whole on phones; the box's background fills the gap. */
+.is-narrow .tl-img--contain img { object-fit: contain; }
 .is-narrow .tl-card h3 { font-size: 20px; }
 .is-narrow .tl-card p { font-size: 14px; }
 
@@ -354,8 +363,8 @@ body { font-family: var(--sans); color: var(--ink); }
 
   .ct-body { align-items: flex-start; padding: 104px 20px 72px; overflow-y: auto; }
   .ct-inner { gap: 28px; }
-  .ct-main { flex-basis: auto; gap: 16px; }
-  .ct-main h2 { font-size: clamp(44px, 14vw, 64px); }
+  .ct-main { flex-basis: auto; min-width: 0; gap: 16px; }
+  .ct-main h2 { font-size: clamp(44px, 14vw, 64px); white-space: normal; }
   .ct-main p { font-size: 16px; }
   .ct-cta { align-self: stretch; justify-content: center; }
   .ct-links { flex-basis: auto; gap: 8px; }
