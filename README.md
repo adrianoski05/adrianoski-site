@@ -6,7 +6,9 @@ Sitio estático: HTML, CSS y JavaScript sin frameworks ni dependencias.
 index.html   estructura y textos (línea de tiempo, contacto, menú)
 styles.css   estilos
 main.js      animaciones y efectos (configuración arriba de todo)
-assets/      foto.webp (vos), codigo.png (retrato de código), robot.webp (alternativa)
+assets/      foto.webp (vos), codigo.png (retrato de código), robot.webp (alternativa),
+             tl-01…06.webp (fotos de la trayectoria), favicon-32.png y apple-touch-icon.png
+favicon.ico  ícono de la pestaña (16/32/48 px, hecho con codigo.png)
 ```
 
 ## Verlo en tu computadora
